@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Her Second Opinion</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #1A1A1A;
+      --offwhite: #F5F3EE;
+      --green: #2D5A4F;
+      --muted: #8A8A8A;
+      --rule: #DDDDDD;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--offwhite);
+      color: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--offwhite);
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-logo-her {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .nav-logo-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: var(--black);
+      letter-spacing: 0.3px;
+    }
+
+    .nav-rule {
+      width: 40px;
+      height: 1px;
+      background: var(--green);
+      margin-top: 3px;
+    }
+
+    .nav-contact {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-contact:hover { color: var(--green); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      padding: 120px 60px 80px;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(48px, 6vw, 80px);
+      line-height: 1.1;
+      color: var(--offwhite);
+      margin-bottom: 28px;
+    }
+
+    .hero-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 60px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-inner {
+      max-width: 760px;
+    }
+
+    .section-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 3vw, 40px);
+      color: var(--black);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .section-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 300;
+      color: #3A3A3A;
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    /* ── WHAT WE COVER ── */
+    .cover-list {
+      list-style: none;
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .cover-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--black);
+    }
+
+    .cover-list li:first-child { border-top: 1px solid var(--rule); }
+
+    .cover-num {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green);
+      letter-spacing: 1px;
+      margin-top: 6px;
+      min-width: 24px;
+    }
+
+    /* ── PLATFORMS ── */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+      max-width: 580px;
+    }
+
+    .platform-card {
+      background: var(--black);
+      padding: 32px 28px;
+      border-radius: 2px;
+    }
+
+    .platform-name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .platform-handle {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: var(--offwhite);
+    }
+
+    .platform-link {
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .platform-link:hover { opacity: 0.8; }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--black);
+    }
+
+    .contact-section .section-eyebrow { color: var(--green); }
+    .contact-section .section-heading { color: var(--offwhite); }
+
+    .contact-email {
+      display: inline-block;
+      margin-top: 32px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: var(--offwhite);
+      text-decoration: none;
+      border-bottom: 1px solid var(--green);
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+
+    .contact-email:hover { color: var(--green); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      padding: 32px 60px;
+      border-top: 1px solid #2A2A2A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-handle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-disclosure {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: #555;
+      max-width: 460px;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      nav { padding: 20px 24px; }
+      .hero { padding: 100px 24px 60px; }
+      section { padding: 72px 24px; }
+      .platform-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; padding: 32px 24px; }
+      .footer-disclosure { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <span class="nav-logo-her">Her</span>
+      <span class="nav-logo-name">Second Opinion</span>
+      <div class="nav-rule"></div>
+    </div>
+    <a href="mailto:secondopinionher@gmail.com" class="nav-contact">secondopinionher@gmail.com</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Women's Health Education</p>
+      <h1 class="hero-headline">Second Opinion Her</h1>
+      <p class="hero-sub">Intimate health education for women in perimenopause and beyond.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="section-inner">
+      <p class="section-eyebrow">About</p>
+      <h2 class="section-heading">Evidence-based. Honest. For her.</h2>
+      <p class="section-body">Second Opinion Her is an evidence-based women's health education platform focused on perimenopause, intimate wellness, and hormone health. We create educational content for women aged 35–55 navigating the perimenopause transition — covering symptoms, treatment options, and the conversations most doctors don't have time for. Our content reaches women across Instagram and Pinterest.</p>
+    </div>
+  </section>
+
+  <!-- WHAT WE COVER -->
+  <section>
+    <div class="section-inner">
+      <p class="section-eyebrow">What We Cover</p>
+      <h2 class="section-heading">The topics most platforms skip.</h2>
+      <ul class="cover-list">
+        <li>
+          <span class="cover-num">01</span>
+          Perimenopause symptoms and education
+        </li>
+        <li>
+          <span class="cover-num">02</span>
+          Intimate wellness and genitourinary health
+        </li>
+        <li>
+          <span class="cover-num">03</span>
+          Hormone health and HRT information
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section>
+    <div class="section-inner">
+      <p class="section-eyebrow">Platforms</p>
+      <h2 class="section-heading">Where you'll find us.</h2>
+      <div class="platform-grid">
+        <a href="https://www.instagram.com/thesecondopinion.her/" target="_blank" rel="noopener" class="platform-card platform-link">
+          <p class="platform-name">Instagram</p>
+          <p class="platform-handle">@thesecondopinion.her</p>
+        </a>
+        <a href="https://pin.it/3JZVgO58w" target="_blank" rel="noopener" class="platform-card platform-link">
+          <p class="platform-name">Pinterest</p>
+          <p class="platform-handle">Second Opinion Her</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section">
+    <div class="section-inner">
+      <p class="section-eyebrow">Contact</p>
+      <h2 class="section-heading">Partnership & affiliate enquiries.</h2>
+      <a href="mailto:secondopinionher@gmail.com" class="contact-email">secondopinionher@gmail.com</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-handle">@thesecondopinion.her</span>
+    <p class="footer-disclosure">This site contains affiliate links. We may earn a commission at no extra cost to you. Content is for educational purposes only and does not constitute medical advice.</p>
+  </footer>
+
+</body>
+</html>
